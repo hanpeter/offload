@@ -305,6 +305,9 @@ class VideoOffloader:
                     location = self._parse_location(metadata)
                     camera_make, camera_model, software = self._parse_camera_info(metadata)
 
+        except FileNotFoundError:
+            # exiftool itself is missing, so fail the run instead of treating every video as unknown
+            raise
         except Exception as e:
             # If we can't read the video or extract metadata, continue with None values
             self.logger.warning("Failed to extract metadata from %s: %s", file_path, e)

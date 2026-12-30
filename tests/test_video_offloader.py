@@ -633,6 +633,12 @@ class TestVideoOffloader:
                 assert metadata.date_taken is None
                 assert metadata.location is None
 
+    def test_extract_metadata_missing_exiftool(self, app):
+        """Test _extract_metadata fails when the exiftool binary is missing."""
+        with patch('exiftool.ExifToolHelper', side_effect=FileNotFoundError('"exiftool" is not found')):
+            with pytest.raises(FileNotFoundError):
+                app._extract_metadata(Path('video.mp4'))
+
     def test_extract_metadata_empty_metadata_list(self, app):
         """Test _extract_metadata handles empty metadata list from exiftool."""
         with tempfile.TemporaryDirectory() as tmpdir:
