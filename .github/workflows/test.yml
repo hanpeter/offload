@@ -31,6 +31,25 @@ jobs:
       - name: Test
         run: poetry run pytest
 
+  docker-smoke:
+    name: Docker Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build image
+        run: docker build -t offload:smoke .
+      - name: Offload a sample video
+        run: |
+          mkdir source dest
+          python3 tests/smoke/make_mp4.py source/clip.mp4
+          docker run --rm -v "$PWD/source:/source:ro" -v "$PWD/dest:/dest" offload:smoke \
+            -s /source -d /dest --media-type videos
+          test -f "dest/year=2026/month=03/clip.mp4"
+
 concurrency:
   cancel-in-progress: true
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}

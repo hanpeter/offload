@@ -58,7 +58,7 @@ Or build the image locally:
 docker build -t offload .
 ```
 
-The Docker image uses a multi-stage build with a distroless base image for minimal size (~119MB). All dependencies, including `pillow-heif` and `exiftool`, are included in the image.
+The Docker image uses a multi-stage build with a distroless base image for minimal size (~200MB). All dependencies, including `pillow-heif` and `exiftool`, are included in the image.
 
 ### Option 2: Install from Source Code
 
@@ -207,4 +207,4 @@ poetry run pycodestyle
 poetry run pytest
 ```
 
-Coverage is gated at 95% (`pyproject.toml`). CI (`build.yml`) also builds the Docker image on every PR and, on tagged releases, publishes it to GHCR and creates a GitHub Release.
+Coverage is gated at 95% (`pyproject.toml`). CI (`test.yml`) also builds the image and runs it on a sample video. CI (`build.yml`) builds the Docker image on every PR and, on tagged releases, publishes it to GHCR and creates a GitHub Release.
